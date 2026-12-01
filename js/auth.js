@@ -3,6 +3,10 @@ function login(username, password) {
 
   if (username === "admin" && password === "admin123") {
     role = "admin";
+  } else if (username === "staff" && password === "staff123") {
+    role = "staff";
+  } else if (username === "user" && password === "user123") {
+    role = "user";
   } else {
     return null;
   }
@@ -20,7 +24,7 @@ function getSession() {
 
   try {
     const session = JSON.parse(savedSession);
-    if (session && session.role === "admin") {
+    if (session && session.role) {
       return session;
     }
   } catch {
@@ -35,11 +39,7 @@ function requireRole(role) {
   if (!session) {
     window.location.href = "../index.html";
   } else if (session.role !== role) {
-    if (session.role === "admin") {
-      window.location.href = "admin-dashboard.html";
-    } else {
-      return null;
-    }
+    window.location.href = session.role + "-dashboard.html";
   }
 }
 
